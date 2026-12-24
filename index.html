@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fireworks to Shaala</title>
-<meta name="claude:search" content="A New Year 2027 fireworks greeting for Maha from @gaanggers. Tap to reveal wishes and a letter in a retro pixel night city.">
+<meta name="claude:search" content="A New Year 2027 fireworks greeting for Shaala from Moreven Tap to reveal wishes and a letter in a retro pixel night city.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Fredoka:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}
@@ -22,10 +22,11 @@ h1{font-weight:300;font-size:clamp(2rem,8vw,4rem);text-shadow:0 2px 20px #000}
 #back{position:fixed;left:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));padding:6px 14px;font-size:.9rem}
 #paper{pointer-events:auto;width:100%;max-width:460px;text-align:left;line-height:1.4;padding:16px;background:#f7f1ff;color:#1d1a3a;border-radius:6px;box-shadow:0 10px 50px #000a}
 #paper p{margin-bottom:.55em}#paper p:last-child{margin:0}
-#ui.letter{overflow-y:auto;justify-content:center;gap:12px;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+#ui{overflow-y:auto}#ui>*{flex-shrink:0}
+#ui.letter{justify-content:safe center;gap:12px;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
 #ui.letter>div:empty{display:none}.letter>*{flex-shrink:0}
 button{touch-action:manipulation}
-.retro{font-family:VT323,monospace;font-size:1.25rem}.retro button{border-radius:0;background:#c3c7cb;color:#000;border:3px outset #fff}
+.retro{font-family:VT323,monospace;font-size:1.25rem}.retro button,#snd{font-family:VT323,monospace;border-radius:0;background:#c3c7cb;color:#000;border:3px outset #fff}
 .retro #paper,.retro .win{background:#c3c7cb;color:#000;border:3px outset #fff;border-radius:0;box-shadow:6px 6px 0 #0008}
 .retro #paper::before,.retro .win::before{content:"NewYear.exe";display:block;background:#1a2a9c;color:#fff;padding:2px 8px;margin-bottom:12px;text-align:left}
 .retro .win{padding:8px 8px 18px;text-shadow:none;min-width:260px}
@@ -37,13 +38,13 @@ const $=s=>document.querySelector(s),c=$('#c'),x=c.getContext('2d'),ui=$('#ui');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={
 retro:{name:'NewYear.exe',sky:['#000022','#12006b'],col:['#0ff','#f0f','#ff0','#0f0'],btn:'🎆 fireworks.lnk',open:'💌 You’ve got mail'}};
-const wishes=['May 2027 be gentler with you, Maha.','May all your hard work finally bloom.','May you laugh until your stomach hurts.','May what you’ve been waiting for find its way to you.','May you always have somewhere that feels like home.'];
-const letter=['To Dearest Shaala,','Happy New Year, Shaala! hope 2027 has a few beautiful surprises tucked away just for you. May you find yourself in places you've always wanted to see, doing things that make your heart feel lighter, and meeting moments you'll wish you could bottle up and keep forever.','Hoping there's more room for laughter, new discoveries, silly little adventures, and all the things that make life feel worth romanticizing. Make this year yours, Shaala!','From Moreven'];
-let mode=null,n=0,W,H,px=1,parts=[],rockets=[],pan=0,goal=0,party=0,city=[];
+const wishes=['May 2027 be gentler with you, Shaala.','May all your hard work finally bloom.','May you laugh until your stomach hurts.','May what you’ve been waiting for find its way to you.','May you always have somewhere that feels like home.'];
+const letter=['To Dearest Shaala,','Happy New Year, Shaala! hope 2027 has a few beautiful surprises tucked away just for you. May you find yourself in places you’ve always wanted to see, doing things that make your heart feel lighter, and meeting moments you’ll wish you could bottle up and keep forever.','Hoping there’s more room for laughter, new discoveries, silly little adventures, and all the things that make life feel worth romanticizing. Make this year yours, Shaala!','From Moreven'];
+let booms=[],mode=null,n=0,W,H,px=1,parts=[],rockets=[],pan=0,goal=0,party=0,city=[];
 const fx=document.createElement('canvas'),f=fx.getContext('2d');
 let stars=[],ac,out,noise,muted=false,flash=0;
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
-function size(){px=.5;W=c.width=fx.width=innerWidth*px|0;H=c.height=fx.height=innerHeight*px|0;c.style.imageRendering='pixelated';
+function size(){key='';px=.5;W=c.width=fx.width=innerWidth*px|0;H=c.height=fx.height=innerHeight*px|0;c.style.imageRendering='pixelated';
 stars=Array.from({length:90},()=>[rnd(0,W),rnd(0,H*.6),rnd(0,7)]);
 city=[.34,.22].map((max,l)=>{const row=[];for(let a=-9;a<W;){const w=rnd(18,38)|0;row.push({x:a|0,w,h:H*rnd(.07,max)|0,s:rnd(0,99)|0,top:rnd(0,4)|0});a+=w+(l?2:-3)}return row})}
 function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();out=ac.createGain();out.gain.value=muted?0:.8;out.connect(ac.createDynamicsCompressor()).connect(ac.destination);
@@ -80,23 +81,23 @@ x.fillStyle='#06051c';x.fillRect(0,base,W,H-base);
 r2.clearRect(0,0,rf.width,rf.height);r2.drawImage(c,0,base-rf.height,W,rf.height,0,0,W,rf.height);
 x.globalAlpha=.45;for(let y=0;y<H-base;y+=3)x.drawImage(rf,0,Math.max(rf.height-3-y*2,0),W,3,Math.sin(y*.4+now*3)*(1+y*.05),base+y,W,3);x.globalAlpha=1;
 requestAnimationFrame(frame)}
-addEventListener('pointerdown',audio);
+['pointerup','touchend','keydown'].forEach(e=>addEventListener(e,audio,true));
 const snd=document.createElement('button');snd.id='snd';snd.textContent='🔊 Sound';snd.onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:.8;snd.textContent=muted?'🔇 Muted':'🔊 Sound'};document.body.append(snd);
 function view(top,mid,btns){ui.classList.remove('letter');ui.innerHTML=`<div>${top}</div>${mid}<div id="row"></div>`;btns.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;$('#row').append(b)})}
 function back(){const b=document.createElement('button');b.id='back';b.textContent='Desktop';b.onclick=desk;ui.append(b)}
 let seen={},timer;
 const win=h=>`<div id="msg" class="win">${h}</div>`;
-function home(){clearTimeout(timer);mode='retro';n=party=goal=pan=0;seen={};ui.className='retro';size();boot(0)}
-function boot(p){view('',win(`Loading 2027...<br>[${'█'.repeat(p)}${'░'.repeat(10-p)}]<br>${['Packing up 2026','Charging fireworks','Looking for Maha'][p/4|0]}`),[]);timer=setTimeout(()=>p<10?boot(p+1):hello(),90)}
-function hello(){view('',win('A file from @gaanggers was made for one person only.<br><br>Are you Maha?'),[['Yes, that’s me',desk],['Also yes',desk]])}
-function desk(){party=0;const ready=seen.a&&seen.b;view('<h1>Maha’s desktop</h1>',win(ready?'A new file just appeared: fireworks.lnk':'Open these files first.'),[['🗑️ 2026.zip',()=>note('a','Emptying the bin: tired days, overthinking, and that one thing that still stings.<br><br>You don’t need to carry them into 2027.')],['📄 readme.txt',()=>note('b','Before the wishes, sit for a second.<br><br>You did a whole year. That counts, even the messy parts.')],...(ready?[['🎆 fireworks.lnk',()=>{n=0;show('Five wishes are waiting over the city.')}]]:[])])}
+function home(){clearTimeout(timer);booms.forEach(clearTimeout);mode='retro';n=party=goal=pan=0;seen={};ui.className='retro';size();boot(0)}
+function boot(p){view('',win(`Loading 2027...<br>[${'█'.repeat(p)}${'░'.repeat(10-p)}]<br>${['Packing up 2026','Charging fireworks','Looking for Shaala'][p/4|0]}`),[]);timer=setTimeout(()=>p<10?boot(p+1):hello(),90)}
+function hello(){view('',win('A file from Moreven was made for one person only.<br><br>Are you Shaala?'),[['Yes, that’s me',desk],['Also yes',desk]])}
+function desk(){booms.forEach(clearTimeout);party=0;const ready=seen.a&&seen.b;view('<h1>Shaala’s desktop</h1>',win(ready?'A new file just appeared: fireworks.lnk':'Open these files first.'),[['🗑️ 2026.zip',()=>note('a','Emptying the bin: tired days, overthinking, and that one thing that still stings.<br><br>You don’t need to carry them into 2027.')],['📄 readme.txt',()=>note('b','Before the wishes, sit for a second.<br><br>You did a whole year. That counts, even the messy parts.')],...(ready?[['🎆 fireworks.lnk',()=>{n=0;show('Five wishes are waiting over the city.')}]]:[])])}
 function note(k,h){seen[k]=1;view('',win(h),[['Close',desk]]);if(k==='a')launch()}
 function show(text){const t=T[mode],done=n>=wishes.length;
 view(`<h1>${t.name}</h1>`,`<p id="msg" class="${mode==='retro'?'win':''}" aria-live="polite">${text}</p>`,[done?[t.open,read]:[t.btn,()=>{launch(W/2,H*.22);if(mode==='cine')goal+=W*.5;if(mode==='game')launch();show(wishes[n++])}]]);back()}
 function read(){view('',`<article id="paper">${letter.map(p=>`<p>${p}</p>`).join('')}</article>`,[['Desktop',desk],['Start the finale',finale]]);ui.classList.add('letter');fit()}
 function fit(){const p=$('#paper');if(!p)return;let z=20;p.style.fontSize=z+'px';while(ui.scrollHeight>ui.clientHeight&&z>13)p.style.fontSize=(--z)+'px'}
 document.fonts&&document.fonts.ready.then(fit);
-function finale(){party=1;for(let i=0;i<6;i++)setTimeout(()=>launch(),i*120);view('<h1>Happy 2027, Maha</h1>','<p id="msg">With love and loud skies, from @gaanggers</p>',[['Read the letter again',read],['Restart NewYear.exe',home]])}
+function finale(){party=1;booms=[0,1,2,3,4,5].map(i=>setTimeout(()=>launch(),i*120));view('<h1>Happy 2027, Shaala</h1>','<p id="msg">With love and loud skies, from Moreven</p>',[['Read the letter again',read],['Restart NewYear.exe',home]])}
 addEventListener('resize',()=>{if((innerWidth*.5|0)!==W||Math.abs((innerHeight*.5|0)-H)>60)size();else{c.style.height='100%'}key='';fit()});
 ui.addEventListener('pointerdown',e=>{if(!e.target.closest('button,#paper'))launch(e.clientX*px,e.clientY*px)});
 ui.style.pointerEvents='auto';
